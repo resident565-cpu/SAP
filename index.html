@@ -4,6 +4,18 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114277704', 'ym');
+
+    ym(114277704, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 <script>document.documentElement.classList.add('js');</script>
 <title>САП — СпецАгроПартнер Рязань | Комплектующие для агро и индустрии</title>
 <link href="images/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
@@ -302,7 +314,7 @@
         .catalog-card:nth-child(1) p  { font-size: 14.5px; }
         .catalog-card:nth-child(1) .card-icon-wrap { width: 88px; height: 88px; border-radius: 22px; }
         .catalog-card:nth-child(1) .card-icon-wrap svg { width: 46px; height: 46px; }
-        
+
         .catalog-card > .card-cta {
             position: relative; z-index: 4; align-self: flex-start; margin-top: auto;
             display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px;
@@ -317,7 +329,6 @@
         .catalog-card > .card-cta:hover { background: var(--orange); color: #fff; border-color: var(--orange); box-shadow: 0 8px 20px rgba(234,88,32,.28); transform: translateY(-2px); }
         .catalog-card > .card-cta:hover svg { transform: translateX(4px); stroke: #ffffff; }
         .card-cta:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
-
 
         .card-icon-wrap {
             width: 68px; height: 68px; margin-bottom: 22px; display: flex; align-items: center; justify-content: center;
@@ -500,7 +511,6 @@
         .scenario-cta:hover svg { transform: translateX(4px); stroke: #ffffff; }
         .scenario-cta:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 
-
         .sc-urgent { padding: 36px 34px 38px !important; }
         .sc-urgent p { margin-bottom: 24px; }
         .sc-urgent .scenario-cta {
@@ -676,11 +686,16 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 22px;
             margin-top: 20px;
+            /* Closed cards keep their natural height. */
             align-items: start;
         }
         .faq-item {
             padding: 0;
             overflow: hidden;
+        }
+        /* Only expanded cards stretch to match other expanded cards in the same row. */
+        .faq-item[open] {
+            align-self: stretch;
         }
         .faq-item summary {
             display: flex;
@@ -815,6 +830,61 @@
         .form-group select:focus { border-color: var(--orange); outline: none; box-shadow: 0 0 0 3px rgba(234,88,32,0.15); }
         .form-group select option { background: #111827; color: #fff; }
         .form-group select.is-flash { animation: catFlash 1.8s ease-out; }
+
+        /* Homepage category selector — matches the dark article quick-request dropdown. */
+        #sapOrderForm select.sap-category-native-hidden {
+            position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+            overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+            opacity:0!important;pointer-events:none!important;
+        }
+        #sapOrderForm .sap-category-trigger {
+            position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+            min-height:48px;padding:12px 16px;border:1px solid rgba(255,122,46,.58);border-radius:13px;
+            background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.065));color:#fff;
+            box-shadow:inset 0 1px 2px rgba(5,15,32,.18),0 0 0 1px rgba(255,122,46,.08);
+            font:inherit;font-size:16px;line-height:1.4;text-align:left;cursor:pointer;
+            transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+        }
+        #sapOrderForm .sap-category-trigger:hover,
+        #sapOrderForm .sap-category-trigger:focus-visible,
+        #sapOrderForm .sap-category-trigger.is-open {
+            outline:none;border-color:#ff7a2e;background:rgba(255,255,255,.12);
+            box-shadow:0 0 0 3px rgba(255,122,46,.22),0 0 19px rgba(255,122,46,.22),inset 0 1px 2px rgba(5,15,32,.18);
+        }
+        #sapOrderForm .sap-category-value { min-width:0;color:#fff; }
+        #sapOrderForm .sap-category-chevron {
+            flex:0 0 9px;width:9px;height:9px;border-right:2px solid #ff7a2e;border-bottom:2px solid #ff7a2e;
+            transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;
+        }
+        #sapOrderForm .sap-category-trigger.is-open .sap-category-chevron { transform:rotate(225deg) translate(-1px,-1px); }
+        .sap-home-category-menu {
+            position:fixed;z-index:2147483000;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:8px;
+            overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;border:1px solid rgba(255,122,46,.82);
+            border-radius:18px;background:linear-gradient(145deg,#263a5e 0%,#192b49 58%,#1e3455 100%);
+            box-shadow:0 18px 42px rgba(3,12,28,.54),inset 0 1px 0 rgba(255,255,255,.13),
+                0 0 0 1px rgba(255,122,46,.18),0 0 24px rgba(255,122,46,.25);
+            scrollbar-width:thin;scrollbar-color:rgba(255,122,46,.72) rgba(255,255,255,.06);-webkit-overflow-scrolling:touch;
+        }
+        .sap-home-category-option {
+            display:block;flex:0 0 auto;width:100%;min-height:44px;padding:10px 14px;border:1px solid transparent;
+            border-radius:11px;background:transparent;color:rgba(255,255,255,.92);font:inherit;font-size:15px;
+            line-height:1.4;text-align:left;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease;
+        }
+        .sap-home-category-option:hover,.sap-home-category-option:focus-visible {
+            outline:none;border-color:rgba(255,122,46,.4);background:rgba(255,255,255,.13);color:#fff;
+        }
+        .sap-home-category-option.is-selected {
+            border-color:rgba(255,122,46,.78);background:linear-gradient(100deg,rgba(255,122,46,.38),rgba(255,122,46,.17));
+            color:#ff9a55;font-weight:700;box-shadow:inset 0 0 12px rgba(255,122,46,.08);
+        }
+        .sap-home-category-option.is-selected:hover,.sap-home-category-option.is-selected:focus-visible {
+            background:linear-gradient(100deg,rgba(255,122,46,.5),rgba(255,122,46,.25));
+        }
+        @media(max-width:600px) {
+            .sap-home-category-menu { border-radius:16px;padding:6px; }
+            .sap-home-category-option { min-height:46px;font-size:15px; }
+        }
+
         @keyframes catFlash { 0%, 40% { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(234,88,32,0.35); } 100% { border-color: rgba(255,255,255,0.1); box-shadow: 0 0 0 0 rgba(234,88,32,0); } }
         .form-submit-btn {
             background: var(--blue); color: var(--white); border: none; padding: 15px 30px; border-radius: 14px;
@@ -1039,6 +1109,8 @@
         .footer-requisites, .footer-address { font-size: 12px; color: #cbd5e1; opacity: 1; line-height: 1.5; }
         .footer-policy-link { color: var(--orange); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 600; }
         .footer-policy-link:hover { text-decoration-thickness: 2px; }
+        .developer-credit a { color: #cbd5e1; text-decoration: none; transition: color .3s ease; }
+        .developer-credit a:hover, .developer-credit a:focus-visible { color: var(--orange); }
 
         .messengers-trigger {
             border: none; padding: 0; font: inherit; -webkit-appearance: none; appearance: none;
@@ -1188,7 +1260,7 @@
             .brand-logo-item { height: 56px; padding: 8px; }
             .brand-logo-item svg { --logo-scale: 0.85; }
         }
-    
+
         /* ===== Фото в карточках ===== */
         .card-media { position: relative; overflow: hidden; line-height: 0; margin: -32px -28px 22px; aspect-ratio: 16 / 10; background: var(--blue-dark); border-radius: 27px 27px 0 0; }
         .card-media picture { display: block; width: 100%; height: 100%; }
@@ -1233,9 +1305,9 @@
             backface-visibility: hidden; -webkit-backface-visibility: hidden;
             -webkit-user-drag: none;
         }
-        
+
         .sap-card-base:hover .card-media img { transform: translateZ(0) scale(1.05); }
-        
+
         @media (hover: none) {
             .sap-card-base:hover .card-media img { transform: translateZ(0) scale(1); }
         }
@@ -1559,7 +1631,27 @@
       html:not(.fx-js) .catalog-card:hover .filter3d-shadow{animation:filterShadow 6s linear infinite}}
 @media (prefers-reduced-motion:reduce){.seal3d-spin,.seal3d-shadow,.filter3d-spin,.filter3d-shadow{animation:none!important}}
 
-/* ===== Ссылка на полезные материалы в блоке о компании (глассморфизм + туман .sap-card-base) ===== */
+
+/* ===== Последние материалы базы знаний ===== */
+.about-blog-latest{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.about-blog-article{min-width:0;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;text-decoration:none;color:inherit;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.about-blog-article__image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,#e7edf5,#f9ece4)}
+.about-blog-article__body{display:flex;flex:1;flex-direction:column;gap:6px;padding:12px 14px 13px}
+.about-blog-article__tag{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--orange)}
+.about-blog-article__title{font-size:14px;line-height:1.35;font-weight:700;color:var(--blue);letter-spacing:-.01em;transition:color .3s var(--ease)}
+.about-blog-article__summary{font-size:12px;line-height:1.45;color:#555}
+.about-blog-article__more{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:8px;padding:7px 12px;border:1px solid rgba(30,47,79,.12);border-radius:99px;background:rgba(244,247,251,.85);color:var(--blue);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.about-blog-article__more svg{display:block;width:14px;height:14px;flex:0 0 14px;overflow:visible;transition:transform .3s var(--ease)}
+@media(hover:hover){.about-blog-article__more:hover{background:var(--orange);color:#fff;border-color:var(--orange)}.about-blog-article__more:hover svg{transform:translateX(3px)}}
+@media(max-width:900px){.about-blog-latest{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.about-blog-latest{grid-template-columns:1fr;gap:12px}.about-blog-article__image{height:auto;aspect-ratio:16/9}.about-blog-article__body{padding:11px 12px;gap:5px}.about-blog-article__title{font-size:13px}.about-blog-article__summary{font-size:11.5px;line-height:1.4}.about-blog-article__more{font-size:11.5px;padding:8px 13px}}
+/* Компактный блок статей и ровные стрелки CTA */
+.about-blog-latest{align-items:stretch}
+.about-blog-article{min-height:0}
+.about-blog-article__more svg{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.about-blog-article,.about-blog-article__title,.about-blog-article__more svg{transition:none}}
+
+/* ===== Карточка базы знаний в блоке о компании ===== */
         .about-blog-link {
             display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 17px 19px 17px 17px;
             border-radius: 24px; text-decoration: none; color: inherit;
@@ -1592,6 +1684,7 @@
         .about-blog-link__text > span:last-child { font-size: 13.5px; line-height: 1.48; color: #555; letter-spacing: -0.005em; }
         .about-blog-link__cta {
             flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 99px;
+            text-decoration: none;
             font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--blue); white-space: nowrap;
             background-color: rgba(244, 247, 251, 0.85); background-image: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%);
             border: 1px solid rgba(30, 47, 79, 0.12);
@@ -1600,21 +1693,15 @@
         }
         .about-blog-link__cta svg { width: 15px; height: 15px; flex: 0 0 auto; transition: transform 0.35s var(--ease); }
         @media (hover: hover) {
-            .about-blog-link:hover .about-blog-link__icon,
-            .about-blog-link.fog-on .about-blog-link__icon { color: var(--orange); transform: translateY(-2px); }
-            .about-blog-link:hover .about-blog-link__icon::before,
-            .about-blog-link.fog-on .about-blog-link__icon::before { transform: rotate(-4deg); box-shadow: var(--glass-shadow-hot); }
-            .about-blog-link:hover .about-blog-link__icon::after,
-            .about-blog-link.fog-on .about-blog-link__icon::after { opacity: 1; transform: rotate(-4deg); }
-            .about-blog-link:hover .about-blog-link__text strong,
-            .about-blog-link.fog-on .about-blog-link__text strong { color: var(--orange); }
-            .about-blog-link:hover .about-blog-link__cta,
-            .about-blog-link.fog-on .about-blog-link__cta {
+            .about-blog-link:hover .about-blog-link__icon { color: var(--orange); transform: translateY(-2px); }
+            .about-blog-link:hover .about-blog-link__icon::before { transform: rotate(-4deg); box-shadow: var(--glass-shadow-hot); }
+            .about-blog-link:hover .about-blog-link__icon::after { opacity: 1; transform: rotate(-4deg); }
+            .about-blog-link:hover .about-blog-link__text strong { color: var(--orange); }
+            .about-blog-link:hover .about-blog-link__cta {
                 background-color: var(--orange); background-image: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 100%);
                 color: #fff; border-color: var(--orange); box-shadow: 0 8px 20px rgba(234, 88, 32, 0.28);
             }
-            .about-blog-link:hover .about-blog-link__cta svg,
-            .about-blog-link.fog-on .about-blog-link__cta svg { transform: translateX(4px); }
+            .about-blog-link:hover .about-blog-link__cta svg { transform: translateX(4px); }
         }
         .about-blog-link.fog-on .about-blog-link__icon { color: var(--orange); }
         .about-blog-link.fog-on .about-blog-link__icon::before { transform: rotate(-4deg); box-shadow: var(--glass-shadow-hot); }
@@ -1624,7 +1711,7 @@
             background-color: var(--orange); background-image: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 100%);
             color: #fff; border-color: var(--orange); box-shadow: 0 8px 20px rgba(234, 88, 32, 0.28);
         }
-        .about-blog-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+        .about-blog-link__cta:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
             .about-blog-link, .about-blog-link__icon, .about-blog-link__icon::before, .about-blog-link__icon::after, .about-blog-link__cta, .about-blog-link__cta svg { transition: none; }
         }
@@ -1635,24 +1722,24 @@
             .about-blog-link__text > span:last-child { font-size: 12.5px; }
             .about-blog-link__cta { margin-left: auto; }
         }
+        /* Компактная шапка блока базы знаний */
+        .about-blog-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:26px;padding:0 2px 2px}
+        .about-blog-heading__copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+        .about-blog-heading__eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-dark)}
+        .about-blog-heading__title{margin:0;color:var(--blue);font-size:clamp(22px,2.2vw,29px);line-height:1.2;font-weight:750;letter-spacing:-.025em}
+        .about-blog-heading__description{margin:2px 0 0;color:#555;font-size:13px;line-height:1.5}
+        .about-blog-heading__all{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-width:169px;box-sizing:border-box;margin-bottom:2px;padding:10px 20px;color:var(--blue);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.72);border:1px solid rgba(30,47,79,.13);border-radius:999px;box-shadow:0 3px 10px rgba(30,47,79,.07),inset 0 1px 0 rgba(255,255,255,.95);transition:color .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+        .about-blog-heading__all svg{display:block;width:15px;height:15px;transition:transform .25s var(--ease)}
+        @media(hover:hover){.about-blog-heading__all:hover{color:#fff;background:var(--orange);border-color:var(--orange);box-shadow:0 8px 20px rgba(234,88,32,.28);transform:translateY(-2px)}.about-blog-heading__all:hover svg{transform:translateX(4px)}}
+        .about-blog-heading__all:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:3px}
+        @media(max-width:560px){.about-blog-heading{align-items:flex-start;gap:12px;margin-top:22px}.about-blog-heading__description{max-width:34ch;font-size:12px}.about-blog-heading__all{font-size:12px;margin-top:19px}}
+        @media(max-width:380px){.about-blog-heading{flex-wrap:wrap}.about-blog-heading__all{margin-top:0;margin-left:auto}}
         @media (min-width:1025px) and (max-width:1200px){nav{gap:20px}nav a{font-size:14px}}
 </style>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114277704', 'ym');
-
-    ym(114277704, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114277704" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
 
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114277704" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0"><defs>
 <lineargradient id="s3-sheen" x1="0.12" x2="0.88" y1="0.05" y2="0.95">
 <stop offset="0" stop-color="#fff" stop-opacity=".85"></stop><stop offset=".42" stop-color="#fff" stop-opacity="0"></stop>
@@ -1908,17 +1995,34 @@
 <p>Ключевое направление нашего ассортимента — надёжная подшипниковая продукция, рассчитанная на экстремальные механические нагрузки.</p>
 <p>Склад компании расположен непосредственно на Окружной дороге Рязани. Такое размещение гарантирует удобный подъезд для любого грузового транспорта и исключает потерю времени в городских пробках.</p>
 <p>Команда «СпецАгроПартнер» объединяет опытных специалистов по промышленному снабжению и экспертов в сфере агротехники. Синергия глубоких практических знаний и современных подходов позволяет нам выходить за рамки стандартных решений и эффективно закрывать самые сложные, нетиповые запросы вашего бизнеса.</p>
-<a class="about-blog-link sap-card-base" href="blog/" aria-label="Перейти к полезным материалам и статьям">
-  <span class="about-blog-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-  <span class="about-blog-link__text"><span class="about-blog-link__eyebrow">База знаний</span><strong>Полезные материалы</strong><span>Практические статьи о комплектующих, обслуживании и снабжении</span></span>
-  <span class="about-blog-link__cta">Читать <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a>
 </div>
 <div class="about-media">
 <div class="about-image-card sap-card-base reveal">
 <picture><source media="(min-width: 1025px)" srcset="images/snabzhenie-pc.webp" type="image/webp"/><img alt="Комплексное снабжение агробизнеса и индустриального сектора — СпецАгроПартнер" decoding="async" height="656" loading="lazy" src="images/snabzhenie-mob.webp" width="1536"/></picture>
 </div>
 </div>
+</div>
+<div class="about-blog-heading" aria-label="Техническая экспертиза — база знаний">
+  <div class="about-blog-heading__copy">
+    <span class="about-blog-heading__eyebrow">ТЕХНИЧЕСКАЯ ЭКСПЕРТИЗА</span>
+    <h2 class="about-blog-heading__title">База знаний</h2>
+    <p class="about-blog-heading__description">Практические статьи о комплектующих, подборе и обслуживании техники</p>
+  </div>
+  <a class="about-blog-heading__all" href="blog/" aria-label="Все статьи базы знаний">Все статьи <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="about-blog-latest" aria-label="Последние статьи базы знаний">
+  <article class="about-blog-article sap-card-base">
+    <img class="about-blog-article__image" src="images/article-suspension-768w.webp" alt="Детали подвески и рулевого управления" width="768" height="432" loading="lazy" decoding="async">
+    <span class="about-blog-article__body"><span class="about-blog-article__tag">ДЕТАЛИ ПОДВЕСКИ</span><strong class="about-blog-article__title">Как выбрать детали подвески: производители, диагностика и подбор по VIN</strong><span class="about-blog-article__summary">Как оценить износ, сравнить производителей и проверить применяемость деталей.</span><a class="about-blog-article__more" href="blog/articles/proizvoditeli-detalei-podveski-brendy.html">Читать статью <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span>
+  </article>
+  <article class="about-blog-article sap-card-base">
+    <img class="about-blog-article__image" src="images/article-brakes-768w.webp" alt="Тормозные колодки и диски — выбор компонентов" width="768" height="432" loading="lazy" decoding="async">
+    <span class="about-blog-article__body"><span class="about-blog-article__tag">ТОРМОЗНЫЕ КОМПОНЕНТЫ</span><strong class="about-blog-article__title">Как выбрать тормозные колодки и диски: бренды, размеры и проверка</strong><span class="about-blog-article__summary">Фрикционные материалы, размеры, признаки износа и подбор по VIN.</span><a class="about-blog-article__more" href="blog/articles/proizvoditeli-tormoznyh-komponentov-brendy.html">Читать статью <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span>
+  </article>
+  <article class="about-blog-article sap-card-base">
+    <img class="about-blog-article__image" src="images/article-jcb.webp" alt="Запчасти JCB: подбор по серийному номеру и каталогу деталей" width="1280" height="720" loading="lazy" decoding="async">
+    <span class="about-blog-article__body"><span class="about-blog-article__tag">ЗАПЧАСТИ JCB</span><strong class="about-blog-article__title">Запчасти JCB: подбор по PIN, серийному номеру и каталогу деталей</strong><span class="about-blog-article__summary">Как определить исполнение машины и проверить применяемость детали до заказа.</span><a class="about-blog-article__more" href="blog/articles/jcb-zapchasti-podbor.html">Читать статью <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span>
+  </article>
 </div>
 <div class="expertise-grid">
 <div class="expertise-card sap-card-base reveal">
@@ -2464,7 +2568,7 @@
 <p aria-live="polite" class="form-hint" id="sapFormHint" role="status">Заполните запрос, укажите телефон или email и примите согласие.</p>
 <a class="form-fallback-btn" hidden="" href="mailto:sales@specagropartner.ru" id="sapMailFallback">Отправить запрос письмом</a>
 <button class="form-submit-btn" disabled="" id="sapSubmitBtn" type="submit">Отправить запрос</button>
-<p class="form-tip">Резервный канал: <a href="mailto:sales@specagropartner.ru">sales@specagropartner.ru</a> или <a href="tel:+79209680128">+7-920-968-01-28</a>.</p>
+<p class="form-tip">Резервный канал: <a href="mailto:sales@specagropartner.ru">sales@specagropartner.ru</a> или <a href="tel:+79209680128">+7-920-968-01-28</a></p>
 </form>
 <div aria-live="polite" class="form-success" id="sapFormSuccess" role="status" style="display:none">
 <svg aria-hidden="true" fill="none" focusable="false" stroke="#4ade80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>
@@ -2483,7 +2587,7 @@
 <p>© 2026 ООО «СпецАгроПартнер» (САП). Все права защищены.</p>
 <p class="footer-requisites">ИНН 6200010060 · КПП 620001001 · ОГРН 1246200008911</p>
 <p class="footer-address">Юридический адрес: 390011, Рязанская область, г. Рязань, 198 км (Окружная дорога), д. 6</p>
-<p><a class="footer-policy-link" href="blog/">Полезные материалы</a> · <a class="footer-policy-link" href="policy.html">Политика обработки персональных данных</a></p>
+<p><a class="footer-policy-link" href="blog/">Блог</a> · <a class="footer-policy-link" href="policy.html">Политика обработки персональных данных</a></p>
 <p class="developer-credit"><a href="https://t.me/resident565" target="_blank" rel="noopener noreferrer" aria-label="Разработчик сайта — created by nikolai medvedev">created by nikolai medvedev</a></p></div>
 </div>
 </div>
@@ -3003,17 +3107,17 @@ if(!inner){f.style.webkitBackfaceVisibility='hidden';f.style.backfaceVisibility=
             submitBtn.disabled = true;
             submitBtn.classList.add('is-loading');
             submitBtn.innerHTML = '<span class="btn-spinner"></span> Отправляем…';
-            
+
             try {
                 const fd = new FormData(form);
-                const res = await fetch(form.action, { 
-                    method: 'POST', 
+                const res = await fetch(form.action, {
+                    method: 'POST',
                     body: fd,
                     headers: { 'Accept': 'application/json' }
                 });
-                
+
                 const data = await res.json().catch(() => ({}));
-                
+
                 if (res.ok && data.success) {
                     form.style.display = 'none';
                     formSuccess.style.display = 'flex';
@@ -3069,8 +3173,6 @@ if(!inner){f.style.webkitBackfaceVisibility='hidden';f.style.backfaceVisibility=
                 ym(114277704, 'reachGoal', 'click_max');
             }
         });
-
-
 
         /* ===== Плавный запуск и остановка hover-эффектов (туман + иконки) =====
            Раньше анимации просто включались/выключались через :hover, поэтому при уходе курсора
@@ -3690,7 +3792,6 @@ if(!inner){f.style.webkitBackfaceVisibility='hidden';f.style.backfaceVisibility=
             ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => logo.addEventListener(t, release));
         })();
 
-
         /* ===== FAQ: плавное раскрытие и закрытие =====
            <details> меняет высоту мгновенно, поэтому карточка «щёлкала», а всё, что ниже, прыгало.
            Теперь высота карточки анимируется (Web Animations API), текст ответа плавно появляется/гаснет.
@@ -3765,7 +3866,7 @@ if(!inner){f.style.webkitBackfaceVisibility='hidden';f.style.backfaceVisibility=
                 });
             });
         })();
-    
+
         /* ===== Карточки каталога и бренды → форма заявки =====
            Ссылки с data-request (карточки каталога) и data-brand-request (логотипы брендов, строки «Другая марка?»)
            выбирают категорию в форме, подстраивают подсказку в поле «Ваш запрос», добавляют название категории
@@ -3793,6 +3894,7 @@ if(!inner){f.style.webkitBackfaceVisibility='hidden';f.style.backfaceVisibility=
                 const opt = Array.prototype.find.call(sel.options, o => o.dataset.key === key);
                 if (!opt) return false;
                 sel.value = opt.value;
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
                 apply();
                 return true;
             }
@@ -3846,5 +3948,143 @@ if(!inner){f.style.webkitBackfaceVisibility='hidden';f.style.backfaceVisibility=
             }
         })();
         </script>
+
+<script>
+(function () {
+    'use strict';
+    var select = document.getElementById('sapCategory');
+    var form = document.getElementById('sapOrderForm');
+    if (!select || !form || select.dataset.customMenuReady === 'true') return;
+    select.dataset.customMenuReady = 'true';
+    var label = form.querySelector('label[for="sapCategory"]');
+    var wrap = document.getElementById('sapFormWrap') || form;
+    var trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'sap-category-trigger';
+    trigger.id = 'sapCategoryTrigger';
+    trigger.setAttribute('role', 'combobox');
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', 'sapCategoryListbox');
+    trigger.innerHTML = '<span class="sap-category-value"></span><span class="sap-category-chevron" aria-hidden="true"></span>';
+    var value = trigger.querySelector('.sap-category-value');
+    var menu = null;
+    var open = false;
+    var activeIndex = Math.max(0, select.selectedIndex);
+    var optionButtons = [];
+
+    function sync() {
+        var selected = select.options[select.selectedIndex];
+        value.textContent = selected ? selected.textContent : 'Выберите категорию';
+        trigger.setAttribute('aria-label', (label ? label.textContent.trim() + ': ' : '') + value.textContent);
+        activeIndex = Math.max(0, select.selectedIndex);
+        updateOptions();
+    }
+    function updateOptions() {
+        optionButtons.forEach(function (button, index) {
+            var selected = index === select.selectedIndex;
+            button.classList.toggle('is-selected', selected);
+            button.setAttribute('aria-selected', selected ? 'true' : 'false');
+            button.tabIndex = index === activeIndex ? 0 : -1;
+        });
+    }
+    function positionMenu() {
+        if (!menu || !open) return;
+        var rect = wrap.getBoundingClientRect();
+        var margin = 12;
+        var width = Math.min(rect.width, window.innerWidth - margin * 2);
+        var left = Math.max(margin, Math.min(rect.left + (rect.width - width) / 2, window.innerWidth - width - margin));
+        var triggerRect = trigger.getBoundingClientRect();
+        var below = window.innerHeight - triggerRect.bottom - 12;
+        var above = triggerRect.top - 12;
+        var menuHeight = menu.scrollHeight;
+        var placeAbove = below < Math.min(menuHeight, 190) && above > below;
+        var available = Math.max(120, placeAbove ? above : below);
+        var height = Math.min(menuHeight, available);
+        menu.style.left = left + 'px';
+        menu.style.width = width + 'px';
+        menu.style.maxHeight = height + 'px';
+        menu.style.top = (placeAbove ? Math.max(8, triggerRect.top - height - 8) : triggerRect.bottom + 8) + 'px';
+    }
+    function closeMenu(returnFocus) {
+        if (!open) return;
+        open = false;
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.classList.remove('is-open');
+        if (menu) menu.remove();
+        menu = null;
+        optionButtons = [];
+        if (returnFocus) trigger.focus();
+    }
+    function openMenu() {
+        if (open) return;
+        open = true;
+        activeIndex = Math.max(0, select.selectedIndex);
+        menu = document.createElement('div');
+        menu.className = 'sap-home-category-menu';
+        menu.id = 'sapCategoryListbox';
+        menu.setAttribute('role', 'listbox');
+        menu.setAttribute('aria-label', label ? label.textContent.trim() : 'Категория запроса');
+        Array.prototype.forEach.call(select.options, function (option, index) {
+            var item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'sap-home-category-option';
+            item.textContent = option.textContent;
+            item.setAttribute('role', 'option');
+            item.setAttribute('aria-selected', index === select.selectedIndex ? 'true' : 'false');
+            item.addEventListener('mouseenter', function () { activeIndex = index; updateOptions(); });
+            item.addEventListener('click', function () {
+                select.selectedIndex = index;
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+                sync();
+                closeMenu(true);
+            });
+            menu.appendChild(item);
+            optionButtons.push(item);
+        });
+        document.body.appendChild(menu);
+        trigger.setAttribute('aria-expanded', 'true');
+        trigger.classList.add('is-open');
+        updateOptions();
+        positionMenu();
+        if (optionButtons[activeIndex]) optionButtons[activeIndex].focus({ preventScroll: true });
+    }
+    function moveActive(delta) {
+        activeIndex = Math.max(0, Math.min(optionButtons.length - 1, activeIndex + delta));
+        updateOptions();
+        var active = optionButtons[activeIndex];
+        if (active) { active.focus(); active.scrollIntoView({ block: 'nearest' }); }
+    }
+
+    select.classList.add('sap-category-native-hidden');
+    select.setAttribute('aria-hidden', 'true');
+    select.tabIndex = -1;
+    select.insertAdjacentElement('afterend', trigger);
+    if (label) label.htmlFor = trigger.id;
+    sync();
+    select.addEventListener('change', sync);
+    form.addEventListener('reset', function () { window.setTimeout(sync, 0); });
+    trigger.addEventListener('click', function () { if (open) closeMenu(false); else openMenu(); });
+    trigger.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMenu(); }
+        else if (event.key === 'ArrowUp') { event.preventDefault(); openMenu(); moveActive(-1); }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (!open) return;
+        if (event.key === 'Escape') { event.preventDefault(); closeMenu(true); }
+        else if (event.key === 'ArrowDown') { event.preventDefault(); moveActive(1); }
+        else if (event.key === 'ArrowUp') { event.preventDefault(); moveActive(-1); }
+        else if (event.key === 'Home') { event.preventDefault(); activeIndex = 0; updateOptions(); optionButtons[0].focus(); }
+        else if (event.key === 'End') { event.preventDefault(); activeIndex = optionButtons.length - 1; updateOptions(); optionButtons[activeIndex].focus(); }
+        else if (event.key === 'Enter' && optionButtons[activeIndex]) { event.preventDefault(); optionButtons[activeIndex].click(); }
+    });
+    document.addEventListener('pointerdown', function (event) {
+        if (open && menu && !menu.contains(event.target) && !trigger.contains(event.target)) closeMenu(false);
+    });
+    window.addEventListener('resize', positionMenu);
+    window.addEventListener('scroll', function () { if (open) positionMenu(); }, true);
+})();
+</script>
+
 </body>
 </html>

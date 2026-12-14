@@ -1,0 +1,65 @@
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# =====================================================================
+# ПРИНУДИТЕЛЬНЫЙ ТИП КОНТЕНТА ДЛЯ ROBOTS.TXT (Защита от ошибки 415)
+# =====================================================================
+<Files "robots.txt">
+  ForceType text/plain
+  Header set Content-Type "text/plain; charset=utf-8"
+</Files>
+
+# =====================================================================
+# БЛОКИРОВКА СПАМ-БОТОВ И ИСКЛЮЧЕНИЯ ДЛЯ ПОИСКОВИКОВ
+# =====================================================================
+# Мгновенно отдаем 404 ошибку на любые попытки ботов найти wp-admin или wp-login
+RewriteRule ^wp-admin(.*)$ - [R=404,L]
+RewriteRule ^wp-login\.php(.*)$ - [R=404,L]
+
+# Блокировка реферера ghost-rider, ЕСЛИ это не официальные поисковые боты
+RewriteCond %{HTTP_USER_AGENT} !(Googlebot|Google-InspectionTool|YandexBot|YandexWebmaster) [NC]
+RewriteCond %{HTTP_REFERER} ghost-rider [NC]
+RewriteRule ^(.*)$ - [F,L]
+# =====================================================================
+
+# Редирект с www на основной домен
+RewriteCond %{HTTP_HOST} ^www\.specagropartner\.ru$ [NC]
+RewriteRule ^(.*)$ https://specagropartner.ru [R=301,L]
+
+# Старый черновой материал объединён с расширенной статьёй
+RewriteRule ^blog/articles/kak-vybrat-podshipnik\.html$ /blog/articles/kak-podobrat-podshipnik.html [R=301,L]
+
+# Performance: compress text assets when the corresponding Apache module is available.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Cache version-stable media/fonts for a year; revalidate CSS/JS regularly.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(webp|avif|png|jpe?g|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
