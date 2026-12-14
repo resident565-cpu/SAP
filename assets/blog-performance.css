@@ -1,0 +1,19 @@
+/* Blog index performance tuning. Scoped to /blog/; visual effects and 3D fog are retained. */
+.blog-index .page-hero-media.reveal {
+  opacity: 1;
+  translate: 0 0;
+}
+/* Do not reserve a compositor layer for all 43 cards at once. The browser can
+   promote an item while it is actively lifted/animated. */
+.blog-index .glass {
+  will-change: auto;
+}
+.blog-index .glass.is-lift {
+  will-change: transform;
+}
+/* The media frame already clips its contents with overflow + border-radius;
+   avoid an additional clip/translate layer for every card image. */
+.blog-index .blog-card-media {
+  transform: none;
+  clip-path: none;
+}

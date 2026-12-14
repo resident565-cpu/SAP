@@ -1,0 +1,100 @@
+/* Синхронизация шапки блога с финальным index.html.
+   Изолировано от главной страницы: подключается только на страницах блога. */
+header.site-header .header-wrap{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  height:100px;
+  gap:10px;
+  position:relative;
+}
+header.site-header .logo-block{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-decoration:none;
+  color:inherit;
+  z-index:1001;
+}
+header.site-header .header-logo-svg{
+  display:block;
+  width:auto;
+  height:60px;
+  flex-shrink:0;
+  transition:var(--t);
+}
+header.site-header .header-logo-svg svg{
+  display:block;
+  width:auto;
+  height:100%;
+}
+header.site-header .logo-text .logo-title{
+  display:block;
+  font-size:26px;
+  font-weight:700;
+  line-height:.95;
+  letter-spacing:-.015em;
+}
+header.site-header .logo-text .logo-subtitle{
+  display:block;
+  margin-top:2px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--blue);
+  letter-spacing:-.005em;
+}
+@media (max-width:1024px){
+  html{scroll-padding-top:95px}
+  header.site-header .header-wrap{height:85px}
+  header.site-header .header-logo-svg{height:48px}
+  header.site-header .logo-text .logo-title{font-size:22px}
+  header.site-header .logo-text .logo-subtitle{display:none}
+}
+@media (max-width:600px){
+  html{scroll-padding-top:90px}
+  header.site-header .header-wrap{height:70px}
+  header.site-header .header-logo-svg{height:40px}
+  header.site-header .logo-block{gap:12px}
+  header.site-header .logo-text .logo-title{font-size:18px}
+  header.site-header .logo-text .logo-subtitle{display:none}
+}
+
+/* Адрес и график в мобильной шторке: компактные строки, как на главной странице. */
+header.site-header .nav-info{
+  display:none;
+}
+@media (max-width:1024px){
+  header.site-header .site-nav .nav-info{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    margin-top:auto;
+    padding:14px 14px 0;
+    border-top:1px solid rgba(30,47,79,.10);
+    font-style:normal;
+    font-size:12.5px;
+    line-height:1.45;
+    letter-spacing:-.005em;
+    color:#64748b;
+  }
+  header.site-header .site-nav .nav-info-row{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    min-width:0;
+  }
+  header.site-header .site-nav .nav-info-row svg{
+    display:block;
+    flex:0 0 14px;
+    width:14px;
+    height:14px;
+    min-width:14px;
+    min-height:14px;
+    margin-top:2px;
+    color:var(--orange);
+    opacity:.85;
+  }
+  header.site-header .site-nav .nav-info-row span{
+    min-width:0;
+  }
+}
