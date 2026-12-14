@@ -1,0 +1,203 @@
+СПЕЦАГРОПАРТНЕР — КАРТА ИЛЛЮСТРАЦИЙ БЛОГА (43 СТАТЬИ)
+
+ВАЖНО: изображения главной страницы НЕ используются в блоге.
+Каждая статья имеет собственную уникальную обложку; изображения не повторяются между разными статьями.
+Карточка блога, обложка статьи и Open Graph используют одну и ту же уникальную обложку этой статьи.
+Папка загрузки: public_html/images/ (именно images, во множественном числе).
+Формат: WebP, рекомендуемый размер 1280 × 720 px (16:9).
+Имена должны совпадать посимвольно; регистр важен.
+Файлы со статусом УЖЕ ЕСТЬ сохранять как есть. Файлы НУЖНО ДОБАВИТЬ создать и загрузить.
+Если перечислено дополнительное изображение в тексте статьи, оно также уникально для этой статьи.
+
+01. Запчасти CLAAS: как подобрать деталь по серийному номеру и Parts Doc
+    Статья: blog/articles/claas-zapchasti-podbor.html
+    ОБЛОЖКА: images/article-claas.webp — УЖЕ ЕСТЬ
+
+02. Ремни Continental / ContiTech: AGRIDUR, промышленные приводы и подбор
+    Статья: blog/articles/contitech-remni-agrotehnika.html
+    ОБЛОЖКА: images/article-contitech-belts.webp — УЖЕ ЕСТЬ
+
+03. Фильтры Donaldson: решения для автомобилей, техники и промышленности
+    Статья: blog/articles/donaldson-filtry-agrotehnika.html
+    ОБЛОЖКА: images/article-donaldson-filters.webp — УЖЕ ЕСТЬ
+
+04. FAG и INA от Schaeffler: подшипники для автомобилей, промышленности и сельхозтехники
+    Статья: blog/articles/fag-ina-podshipniki-schaeffler.html
+    ОБЛОЖКА: images/article-fag-bearings.webp — УЖЕ ЕСТЬ
+
+05. Какие бывают фильтры: назначение для техники, автомобилей и промышленности
+    Статья: blog/articles/filtry-tehnika-zachem-nuzhny.html
+    ОБЛОЖКА: images/article-filters-types.webp — УЖЕ ЕСТЬ
+    ВНУТРЕННЯЯ ИЛЛЮСТРАЦИЯ: images/article-filtry-tehnika-zachem-nuzhny-selection.webp — НУЖНО ДОБАВИТЬ
+
+06. Ремни Gates для автомобилей, сельхозтехники и промышленности: серии и подбор
+    Статья: blog/articles/gates-remni-agrotehnika.html
+    ОБЛОЖКА: images/article-gates-belts.webp — УЖЕ ЕСТЬ
+
+07. Высоко- и низкотемпературные смазки: выбор для экстремальных условий
+    Статья: blog/articles/grease-temperature-extremes.html
+    ОБЛОЖКА: images/article-grease-temperature-extremes.webp — УЖЕ ЕСТЬ
+
+08. Пластичные смазки: виды загустителей, свойства и совместимость
+    Статья: blog/articles/grease-types-thickeners.html
+    ОБЛОЖКА: images/article-grease-types.webp — УЖЕ ЕСТЬ
+
+09. Фильтры Hengst для автомобилей, сельхозтехники и промышленности
+    Статья: blog/articles/hengst-filtry-agrotehnika.html
+    ОБЛОЖКА: images/article-hengst-filters.webp — УЖЕ ЕСТЬ
+
+10. Когда менять фильтры: интервалы, признаки и обслуживание
+    Статья: blog/articles/interval-zameny-filtr.html
+    ОБЛОЖКА: images/article-filter-when-to-change.webp — УЖЕ ЕСТЬ
+    ВНУТРЕННЯЯ ИЛЛЮСТРАЦИЯ: images/article-interval-zameny-filtr-filter-types.webp — НУЖНО ДОБАВИТЬ
+    ВНУТРЕННЯЯ ИЛЛЮСТРАЦИЯ: images/article-interval-zameny-filtr-filter-selection.webp — НУЖНО ДОБАВИТЬ
+
+11. Почему быстро изнашивается приводной ремень
+    Статья: blog/articles/iznos-remnya-prichiny.html
+    ОБЛОЖКА: images/article-belt-wear-causes.webp — НУЖНО ДОБАВИТЬ
+
+12. Запчасти JCB: подбор по PIN, серийному номеру и каталогу деталей
+    Статья: blog/articles/jcb-zapchasti-podbor.html
+    ОБЛОЖКА: images/article-jcb.webp — УЖЕ ЕСТЬ
+
+13. Запчасти John Deere: точный подбор по PIN и каталогу
+    Статья: blog/articles/john-deere-zapchasti-podbor.html
+    ОБЛОЖКА: images/article-john-deere.webp — УЖЕ ЕСТЬ
+
+14. Как подобрать подшипник для автомобиля, промышленности и сельхозтехники
+    Статья: blog/articles/kak-podobrat-podshipnik.html
+    ОБЛОЖКА: images/article-bearing-selection.webp — УЖЕ ЕСТЬ
+
+15. Как подобрать фильтр для техники, автомобиля и промышленного оборудования
+    Статья: blog/articles/kak-vybrat-filtr.html
+    ОБЛОЖКА: images/article-filter-selection.webp — УЖЕ ЕСТЬ
+    ВНУТРЕННЯЯ ИЛЛЮСТРАЦИЯ: images/article-kak-vybrat-filtr-filter-types.webp — НУЖНО ДОБАВИТЬ
+
+16. Как подобрать сальник для узла техники
+    Статья: blog/articles/kak-vybrat-salnik.html
+    ОБЛОЖКА: images/article-seals-oil-seal-selection.webp — УЖЕ ЕСТЬ
+
+17. Как оформить заявку на подбор запчастей: данные, фото и шаблон
+    Статья: blog/articles/kak-zakazat-zapchasti-bez-oshibki.html
+    ОБЛОЖКА: images/article-supply-request.webp — УЖЕ ЕСТЬ
+
+18. Комплексное снабжение предприятия запчастями: организация закупок
+    Статья: blog/articles/kompleksnoe-snabzhenie.html
+    ОБЛОЖКА: images/article-supply-procurement.webp — УЖЕ ЕСТЬ
+
+19. Фильтры MAHLE для автомобилей, сельхоз- и строительной техники
+    Статья: blog/articles/mahle-filtry-agrotehnika.html
+    ОБЛОЖКА: images/article-mahle-filters.webp — НУЖНО ДОБАВИТЬ
+
+20. Фильтры MANN-FILTER: ассортимент для автомобилей и сельхозтехники
+    Статья: blog/articles/mann-filter-filtry-agrotehnika.html
+    ОБЛОЖКА: images/article-mann-filters.webp — УЖЕ ЕСТЬ
+
+21. Моторные масла: вязкость, классификации и правильный подбор
+    Статья: blog/articles/motor-oils-selection.html
+    ОБЛОЖКА: images/article-motor-oils.webp — УЖЕ ЕСТЬ
+
+22. Подшипники NACHI: конструкции, области применения и подбор
+    Статья: blog/articles/nachi-podshipniki.html
+    ОБЛОЖКА: images/article-nachi-bearings.webp — УЖЕ ЕСТЬ
+
+23. Как проверить натяжение приводного ремня
+    Статья: blog/articles/natyazhenie-remnya-proverka.html
+    ОБЛОЖКА: images/article-belt-tension-check.webp — НУЖНО ДОБАВИТЬ
+
+24. Запчасти New Holland: точный подбор по модели, PIN и каталогу MyCNH Store
+    Статья: blog/articles/new-holland-zapchasti-podbor.html
+    ОБЛОЖКА: images/article-new-holland.webp — УЖЕ ЕСТЬ
+
+25. Corteco и Freudenberg: премиальные уплотнения для Agro и Industrial
+    Статья: blog/articles/nok-corteco-simrit-seals.html
+    ОБЛОЖКА: images/article-seals-o-rings.webp — УЖЕ ЕСТЬ
+
+26. Подшипники NSK: автомобильные и промышленные решения, TM и Agri Disc Hub
+    Статья: blog/articles/nsk-podshipniki-agrotehnika.html
+    ОБЛОЖКА: images/article-nsk-bearings.webp — УЖЕ ЕСТЬ
+
+27. Оригинал, OEM и аналог запчасти: как проверить применяемость и качество
+    Статья: blog/articles/oem-analog-zapchasti.html
+    ОБЛОЖКА: images/article-oem-analog-zapchasti.webp — НУЖНО ДОБАВИТЬ
+
+28. Ремни Optibelt AGRO POWER для сельхозтехники: виды и подбор
+    Статья: blog/articles/optibelt-remni-agrotehnika.html
+    ОБЛОЖКА: images/article-optibelt-belts.webp — УЖЕ ЕСТЬ
+
+29. Подготовка сельхозтехники к сезону: чек-лист снабжения
+    Статья: blog/articles/podgotovka-k-sezonu.html
+    ОБЛОЖКА: images/article-supply-season-prep.webp — УЖЕ ЕСТЬ
+
+30. Как подобрать аналог подшипника: маркировка и проверка совместимости
+    Статья: blog/articles/podshipnik-analog.html
+    ОБЛОЖКА: images/article-bearing-analog.webp — УЖЕ ЕСТЬ
+
+31. Подшипники качения: виды, конструкции и применение в автомобилях, промышленности и агротехнике
+    Статья: blog/articles/podshipniki-vidy-i-primenenie.html
+    ОБЛОЖКА: images/article-bearings-types.webp — УЖЕ ЕСТЬ
+
+32. Запчасти Pöttinger: подбор по номеру машины, MyPÖTTINGER и PÖTdoc
+    Статья: blog/articles/pottinger-zapchasti-podbor.html
+    ОБЛОЖКА: images/article-pottinger.webp — УЖЕ ЕСТЬ
+
+33. Причины течи сальника и способы предотвращения
+    Статья: blog/articles/prichiny-techi-salnika.html
+    ОБЛОЖКА: images/article-seals-mechanical.webp — УЖЕ ЕСТЬ
+
+34. Признаки износа подшипника: диагностика в автомобиле, промышленности и агротехнике
+    Статья: blog/articles/priznaki-iznosa-podshipnika.html
+    ОБЛОЖКА: images/article-bearing-wear.webp — УЖЕ ЕСТЬ
+
+35. Как сократить простой техники из-за нехватки запчастей
+    Статья: blog/articles/prosto-techniki-kak-snizit.html
+    ОБЛОЖКА: images/article-supply-downtime.webp — УЖЕ ЕСТЬ
+
+36. Приводные ремни: виды, подбор и применение
+    Статья: blog/articles/remen-privodnoy-vybor.html
+    ОБЛОЖКА: images/article-belts-selection.webp — УЖЕ ЕСТЬ
+
+37. Сальники: размеры, маркировка и назначение
+    Статья: blog/articles/salniki-razmery-markirovka.html
+    ОБЛОЖКА: images/article-seals-dimensions.webp — УЖЕ ЕСТЬ
+
+38. Подшипники SKF: решения для сельхозтехники, автомобилей и промышленности
+    Статья: blog/articles/skf-podshipniki-agrotehnika.html
+    ОБЛОЖКА: images/article-skf-bearings.webp — УЖЕ ЕСТЬ
+
+39. Какие комплектующие стоит держать в запасе
+    Статья: blog/articles/sklad-zapchasti-zapas.html
+    ОБЛОЖКА: images/article-supply-stock.webp — УЖЕ ЕСТЬ
+
+40. Подшипники NTN и SNR: автомобильные, промышленные и аграрные решения
+    Статья: blog/articles/snr-podshipniki-agri.html
+    ОБЛОЖКА: images/article-snr-bearings.webp — УЖЕ ЕСТЬ
+
+41. Трансмиссионные, гидравлические и специальные масла: виды и различия
+    Статья: blog/articles/transmission-hydraulic-oils.html
+    ОБЛОЖКА: images/article-transmission-hydraulic-oils.webp — УЖЕ ЕСТЬ
+
+42. Уплотнения Trelleborg для Agro и Industrial: технологии и подбор
+    Статья: blog/articles/trelleborg-uplotneniya-agrotehnika.html
+    ОБЛОЖКА: images/article-seals-hydraulic.webp — УЖЕ ЕСТЬ
+
+43. Как подбирать запчасти для импортной спецтехники
+    Статья: blog/articles/zapchasti-spectehnika-podbor.html
+    ОБЛОЖКА: images/article-zapchasti-spectehnika.webp — НУЖНО ДОБАВИТЬ
+
+ИТОГ:
+  Статей: 43
+  Уникальных файлов изображений по всем статьям: 47
+  Уже имеющихся файлов: 38
+  Нужно добавить новых файлов: 9
+
+СПИСОК ВСЕХ ФАЙЛОВ, КОТОРЫЕ НУЖНО ДОБАВИТЬ:
+  - images/article-belt-tension-check.webp
+  - images/article-belt-wear-causes.webp
+  - images/article-filtry-tehnika-zachem-nuzhny-selection.webp
+  - images/article-interval-zameny-filtr-filter-selection.webp
+  - images/article-interval-zameny-filtr-filter-types.webp
+  - images/article-kak-vybrat-filtr-filter-types.webp
+  - images/article-mahle-filters.webp
+  - images/article-oem-analog-zapchasti.webp
+  - images/article-zapchasti-spectehnika.webp
